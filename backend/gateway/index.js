@@ -11,7 +11,7 @@ dotenv.config()
 
 const port = process.env.PORT || 8000
 
-const app = express()
+const app = express();
 app.use(cors({
     origin:process.env.FRONTEND_URL,
     credentials:true
@@ -20,7 +20,7 @@ app.use(cookieParser())
 app.use(morgan("dev"))
 app.use("/api/auth",proxy(process.env.AUTH_SERVICE))
 app.use("/api/project",protect,proxyWithHeader(process.env.PROJECT_SERVICE))
-api.get("/api/me",protect,getCurrentUser)
+app.get("/api/me",protect,getCurrentUser)
 
 app.get("/",(req,res)=>{
      res.send("hey boyy");
