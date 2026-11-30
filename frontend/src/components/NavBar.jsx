@@ -1,6 +1,34 @@
 import React from 'react'
-
+import { useState } from 'react';
+import { useEffect } from 'react';
+import { FiMoon } from "react-icons/fi";
+import { IoSunnyOutline } from "react-icons/io5";
+import { useSelector } from 'react-redux';
 const NavBar = () => {
+     const [isDark,setIsDark]=useState(true)
+     const {userData}=useSelector(state=>state.user)
+       const name=userData.name || "Guest"
+     const initials=name
+     .split(" ")
+     .map((w)=>w[0])
+     .join("")
+     .slice(0,2)
+     .toUpperCase()
+     useEffect(()=>{
+          if(typeof window==undefined)return;
+          const theme=window.localStorage.getItem("theme")
+          const dark=theme?theme=="dark":true
+          document.documentElement.classList.toggle("dark",dark)
+          setIsDark(dark)
+         },[])
+
+         const toggleTheme=()=>{
+        const next=!isDark
+        setIsDark(next)
+        document.documentElement.classList.toggle("dark",next)
+        window.localStorage.setItem("theme",next?"dark":"light")
+    }
+     
   return (
     <div className='w-full h-16 bg-white/70 dark:bg-white/[0.03] backdrop-blur-xl border-b border-slate-200/70 dark:border-white/[0.07] flex items-center px-6 gap-6 font-sans transition-colors duration-300'>
        <div className='flex items-center gap-2.5 shrink-0'>
@@ -8,10 +36,20 @@ const NavBar = () => {
                     AI Code Editor
                 </span>
             </div>
+            <div className='flex-1'/>
         <div className='flex items-center gap-2 shrink-0'>
-            <button>
-                
+                  <button onClick={toggleTheme} className='w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors duration-150'>
+                                  {isDark?<FiMoon size={18}/>:<IoSunnyOutline size={18}/>}
+         </button>
+         <div  className='relative ml-1"'>
+            <button  className='flex items-center gap-2 pl-1.5 pr-2 h-10 rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors duration-150'>
+              <div className='w-8 h-8 rounded-full bg-gradient-to-br from-slate-600 to-slate-700 dark:from-slate-200 dark:to-white flex items-center justify-center overflow-hidden ring-1 ring-black/5 dark:ring-white/20'>
+                    <span className='text-[12px] font-semibold text-white dark:text-slate-900'>
+                  {initials}
+                    </span>
+               </div>
             </button>
+         </div>
         </div>
     </div>
   )
