@@ -77,8 +77,10 @@ const Dashboard = () => {
                
            <div  className='relative flex min-h-0 flex-1 flex-col'>
               <NavBar/>
-          </div>
-            
+          </div> 
+            <div className='flex min-h-0 flex-1'>
+     
+            </div>
         </div>
     )
 
