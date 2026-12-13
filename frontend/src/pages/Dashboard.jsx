@@ -9,13 +9,16 @@ import { useSelector } from 'react-redux';
 import NavBar from '../components/NavBar';
 import SideBar from '../components/SideBar';
 import { Folder, Loader2, Plus } from 'lucide-react';
+import ProjectCard from '../components/ProjectCard';
 import { getProjects, getStarredProjects } from '../features/project';
 import { setProjects } from '../redux/projectSlice';
+import CreateProjectModal from '../components/CreateProjectModal';
 
 const Dashboard = () => {
     const [loading, setLoading] = useState(false)
     const [activeSession, setActiveSession] = useState("projects")
      const [loadingProjects, setLoadingProjects] = useState(false)
+    const [openModal, setOpenModal] = useState(false)     
    const dispatch = useDispatch()
      const{userData} =  useSelector(state => state.user)
          const { projects, starredProjects } = useSelector(state => state.project)
@@ -147,7 +150,7 @@ const Dashboard = () => {
                   hover:opacity-90
                   dark:bg-white
                   dark:text-slate-900
-'>
+'   onClick={() => setOpenModal(true)}>
                 <Plus size={16} />
 
                 New Project
@@ -186,11 +189,30 @@ const Dashboard = () => {
                                     {activeSession == "starred" ? "Star a project to see it here." : "Create your first project and start building something amazing!"}
                                 </p>
                   </div>
-              ):<></>}
+              ):(
+                <div className=' mb-8
+                  grid
+                  grid-cols-1
+                  gap-3
+                  sm:grid-cols-2
+                  sm:gap-4
+                  lg:grid-cols-3
+                  xl:grid-cols-4
+                 *:'>
+                        {projects?.map((p, i) => (
+                            <ProjectCard project={p} />
+                    ))}
+                         </div>
+                 )}       
             </div>
             </div>
           </div> 
-           
+
+            {openModal && <CreateProjectModal
+                open={openModal}
+                onClose={() => setOpenModal(false)}
+            />}
+
         </div>
     )
 
