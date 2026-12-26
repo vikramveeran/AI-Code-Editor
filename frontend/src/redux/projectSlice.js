@@ -27,7 +27,6 @@ const projectSlice=createSlice({
        setDeleteProject:(state,action)=>{
         state.projects=state.projects.filter(p=>p._id!=action.payload)
        }
-       
     }
 })
 
